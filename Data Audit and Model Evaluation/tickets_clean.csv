@@ -1,0 +1,39 @@
+text,category
+error 500 appears when i upload a file,Technical
+installation fails with a missing dependency error,Technical
+my account is locked after too many login attempts,Account
+can i switch to yearly billing to save money,Billing
+please refund the payment for my cancelled order,Billing
+tax is calculated incorrectly on my invoice,Billing
+update the billing address on my invoice,Billing
+the website is very slow and pages keep timing out,Technical
+"unable to reset my password, no email received",Account
+the credit card payment keeps failing at checkout,Billing
+my username was changed without my permission,Account
+notifications are not showing up on my phone,Technical
+why was i billed after i cancelled my plan,Billing
+update my profile name and phone number,Account
+export to pdf button does nothing,Technical
+i was charged twice for my monthly subscription,Billing
+sync between my laptop and phone is broken,Technical
+the app crashes every time i open the dashboard,Technical
+i forgot my password and cannot log in,Account
+add a new team member to my account,Account
+i did not receive the verification email for signup,Account
+i was overcharged compared to the price i was quoted,Billing
+how do i enable two factor authentication,Account
+i need a copy of my invoice for last quarter,Billing
+i want to delete my account and personal data,Account
+my invoice shows the wrong amount this month,Billing
+i see an unknown charge on my card statement,Billing
+my payment was deducted but the order is pending,Billing
+transfer ownership of the account to my colleague,Account
+"bug in the report page, charts do not load",Technical
+mobile app freezes after the latest update,Technical
+cannot connect to the server from the vpn,Technical
+discount code was not applied to my bill,Billing
+request a refund for the annual plan renewal,Billing
+api returns a timeout error for large requests,Technical
+the search feature returns no results,Technical
+video playback keeps buffering and stuttering,Technical
+please change the email address on my account,Account

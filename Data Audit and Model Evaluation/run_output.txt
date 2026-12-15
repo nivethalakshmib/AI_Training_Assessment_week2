@@ -1,0 +1,80 @@
+
+==============================================================
+  AUDIT - BEFORE CLEANING
+==============================================================
+Rows ............... 46
+Missing cells ...... 5  {'text': np.float64(4.3), 'category': np.float64(6.5)} (% per column)
+Duplicate tickets .. 5  (ignoring case/spacing)
+Category spellings . 9 variants -> ['ACCOUNT', 'Account', 'BILLING', 'Billing', 'TECHNICAL', 'Technical', 'account', 'billing', 'technical']
+Category balance ... {'Billing': 16, 'Technical': 14, 'Account': 13}
+
+==============================================================
+  AUDIT - AFTER CLEANING
+==============================================================
+Rows ............... 38
+Missing cells ...... 0  {'text': np.float64(0.0), 'category': np.float64(0.0)} (% per column)
+Duplicate tickets .. 0  (ignoring case/spacing)
+Category spellings . 3 variants -> ['Account', 'Billing', 'Technical']
+Category balance ... {'Billing': 14, 'Technical': 13, 'Account': 11}
+
+==============================================================
+  BEFORE / AFTER SUMMARY
+==============================================================
+            metric  before  after
+              rows      46     38
+     missing cells       5      0
+        duplicates       5      0
+category spellings       9      3
+
+==============================================================
+  MODEL EVALUATION  (80/20 split, test size = 8)
+==============================================================
+
+Baseline (most common)
+  accuracy = 0.38   macro F1 = 0.18
+  confusion matrix (rows = true, cols = predicted)
+           Account  Billing  Technical
+Account          0        2          0
+Billing          0        3          0
+Technical        0        3          0
+
+TF-IDF + LogisticRegression
+  accuracy = 0.88   macro F1 = 0.87
+  confusion matrix (rows = true, cols = predicted)
+           Account  Billing  Technical
+Account          2        0          0
+Billing          0        3          0
+Technical        1        0          2
+
+==============================================================
+  3 MISCLASSIFIED TICKETS
+==============================================================
+1. "sync between my laptop and phone is broken"
+   true = Technical | predicted = Account  [test set]
+   why: it shares words like 'my' with Account tickets in training, which outweighed the Technical signal
+2. "error 500 appears when i upload a file"
+   true = Technical | predicted = Billing  [3-fold CV]
+   why: its distinctive words are rare in the small training split, so the Technical signal was weak and the model leaned towards Billing
+3. "installation fails with a missing dependency error"
+   true = Technical | predicted = Billing  [3-fold CV]
+   why: its distinctive words are rare in the small training split, so the Technical signal was weak and the model leaned towards Billing
+
+==============================================================
+  KMEANS (unsupervised, k = 3) vs REAL CATEGORIES
+==============================================================
+category  Account  Billing  Technical
+cluster                              
+0               7        6          2
+1               2        7          0
+2               2        1         11
+
+Comparison:
+1. KMeans never saw the labels, yet cluster purity is 0.66 (adjusted Rand index 0.27).
+2. Clusters follow shared vocabulary (payment/invoice, error/app, password/account) so they partly match the real categories.
+3. Clusters are not guaranteed to line up with the labels, so use them for exploration, and use the supervised model for routing.
+
+==============================================================
+  EXPECTED OUTPUT
+==============================================================
+Rows 46 -> 38 after cleaning
+Baseline accuracy 0.38 | Model accuracy 0.88  F1 0.87
