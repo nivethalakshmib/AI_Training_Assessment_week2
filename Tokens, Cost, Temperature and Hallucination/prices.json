@@ -1,0 +1,10 @@
+{
+  "placeholder": true,
+  "_note": "EDIT ME: replace with the prices given by your trainer, then set placeholder to false.",
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "models": [
+    {"name": "Small model (PLACEHOLDER)", "input": 0.50, "output": 1.50},
+    {"name": "Large model (PLACEHOLDER)", "input": 3.00, "output": 15.00}
+  ]
+}
